@@ -161,12 +161,26 @@ func TestHome_DoesNotLoadGoogleFonts(t *testing.T) {
 func TestHome_FooterIsCopyright(t *testing.T) {
 	s := setupTestStore(t)
 	_, body := getBody(t, newHome(t, s), "/")
-	if !strings.Contains(body, "© 2026 YT Resumos") {
+	if !strings.Contains(body, "© 2026 Resumos") {
 		t.Error("rodapé deveria ser o copyright do produto")
 	}
-	n := strings.Count(body, `class="block font-serif text-xl leading-none tracking-tight text-foam">YT Resumos`)
+	n := strings.Count(body, `class="block font-serif text-xl leading-none tracking-tight text-foam">Resumos`)
 	if n != 1 {
 		t.Errorf("wordmark do header público deveria aparecer uma vez, veio %d", n)
+	}
+}
+
+func TestHome_ProductNameIsResumos(t *testing.T) {
+	s := setupTestStore(t)
+	_, body := getBody(t, newHome(t, s), "/")
+	if strings.Contains(body, "YT Resumos") {
+		t.Error("chrome público ainda fala YT Resumos")
+	}
+	if !strings.Contains(body, `<title>Resumos</title>`) {
+		t.Error("title da home deveria ser Resumos")
+	}
+	if !strings.Contains(body, `og:site_name" content="Resumos"`) {
+		t.Error("og:site_name deveria ser Resumos")
 	}
 }
 
