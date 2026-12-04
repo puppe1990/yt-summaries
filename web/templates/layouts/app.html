@@ -1,5 +1,5 @@
-{{ define "title" }}YT Resumos{{ end }}
-{{ define "description" }}YT Resumos — o material e a plateia, numa leitura só{{ end }}
+{{ define "title" }}Resumos{{ end }}
+{{ define "description" }}Resumos — o material e a plateia, numa leitura só{{ end }}
 {{- define "icon_home_nav" -}}
 <svg class="cais-nav-icon" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
 {{- end -}}
@@ -33,20 +33,20 @@
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     {{ if .CSRFToken }}<meta name="csrf-token" content="{{ .CSRFToken }}" />{{ end }}
-    <title>{{ if .Title }}{{ .Title }} · YT Resumos{{ else }}YT Resumos{{ end }}</title>
-    <meta name="description" content="YT Resumos — o material e a plateia, numa leitura só" />
+    <title>{{ if .Title }}{{ .Title }} · Resumos{{ else }}Resumos{{ end }}</title>
+    <meta name="description" content="Resumos — o material e a plateia, numa leitura só" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="YT Resumos" />
-    <meta property="og:title" content="{{ if .Title }}{{ .Title }}{{ else }}YT Resumos{{ end }}" />
-    <meta property="og:description" content="YT Resumos — o material e a plateia, numa leitura só" />
+    <meta property="og:site_name" content="Resumos" />
+    <meta property="og:title" content="{{ if .Title }}{{ .Title }}{{ else }}Resumos{{ end }}" />
+    <meta property="og:description" content="Resumos — o material e a plateia, numa leitura só" />
     <meta property="og:image" content="{{ absURL .Site.AppURL "/static/og.png" }}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="YT Resumos — o material e a plateia, numa leitura só" />
+    <meta property="og:image:alt" content="Resumos — o material e a plateia, numa leitura só" />
     <meta property="og:locale" content="{{ ogLocale }}" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="{{ if .Title }}{{ .Title }}{{ else }}YT Resumos{{ end }}" />
-    <meta name="twitter:description" content="YT Resumos — o material e a plateia, numa leitura só" />
+    <meta name="twitter:title" content="{{ if .Title }}{{ .Title }}{{ else }}Resumos{{ end }}" />
+    <meta name="twitter:description" content="Resumos — o material e a plateia, numa leitura só" />
     <meta name="twitter:image" content="{{ absURL .Site.AppURL "/static/og.png" }}" />
     <link rel="preload" href="/static/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/static/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -57,7 +57,7 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="YT Resumos" />
+    <meta name="apple-mobile-web-app-title" content="Resumos" />
     <link rel="apple-touch-icon" href="/static/icons/icon.png" />
     <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
     <script src="/static/js/amarra.js" defer></script>
@@ -75,7 +75,7 @@
           </button>
           <a href="/" class="flex items-center gap-3">
             {{ template "brand_mark" }}
-            <span class="block font-serif text-xl leading-none tracking-tight text-foam">YT Resumos</span>
+            <span class="block font-serif text-xl leading-none tracking-tight text-foam">Resumos</span>
           </a>
         </div>
       </header>
@@ -86,7 +86,7 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
           <a href="/" class="flex items-center gap-3">
             {{ template "brand_mark" }}
-            <span class="block font-serif text-xl leading-none tracking-tight text-foam">YT Resumos</span>
+            <span class="block font-serif text-xl leading-none tracking-tight text-foam">Resumos</span>
           </a>
           <div class="flex items-center gap-4">
             <button type="button" class="px-2 py-1 font-mono text-xs text-copper transition-colors hover:text-foam" amarra-hook="theme" aria-pressed="false" data-amarra-theme-color="#f6eddc" data-amarra-theme-color-off="#120e0b" data-amarra-theme-on-label="{{ t "layout.theme_dark" }}" data-amarra-theme-off-label="{{ t "layout.theme_light" }}"><span data-amarra-theme-label>{{ t "layout.theme_light" }}</span></button>
@@ -99,7 +99,7 @@
         <div class="h-full flex flex-col gap-1 p-3 overflow-y-auto no-scrollbar">
           <div class="hidden lg:flex pb-3 mb-1 border-b border-foam/10"><a href="/" class="flex items-center gap-3">
             {{ template "brand_mark" }}
-            <span class="block font-serif text-xl leading-none tracking-tight text-foam">YT Resumos</span>
+            <span class="block font-serif text-xl leading-none tracking-tight text-foam">Resumos</span>
           </a></div>
           <!-- nav hook re-syncs active link after Drive morph (#27); SSR ActiveNav stays the first-paint default -->
           <div amarra-hook="nav" data-amarra-nav-on="text-copper" data-amarra-nav-off="text-foam/50 hover:text-foam" class="flex flex-col gap-1">
@@ -124,7 +124,7 @@
       </main>
     </div>
     <footer class="mt-auto border-t border-foam/10 py-6 text-center font-mono text-xs text-foam/40">
-      <p>© 2026 YT Resumos</p>
+      <p>© 2026 Resumos</p>
     </footer>
     {{ if eq .Site.Env "development" }}
     <script nonce="{{ .CSPNonce }}">

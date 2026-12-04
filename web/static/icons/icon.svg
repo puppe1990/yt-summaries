@@ -1,25 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" role="img" aria-label="YT Resumos">
-  <!-- Mark: film rail + thesis plate + play. Paleta darkroom/paper. Rebuild: scripts/generate-brand.sh -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" role="img" aria-label="Resumos">
+  <!-- Mark: film rebate spliced onto a stacked thesis plate. Paleta darkroom/paper. Rebuild: scripts/generate-brand.sh -->
   <rect width="512" height="512" rx="108" fill="#120e0b"/>
 
-  <rect x="76" y="120" width="72" height="272" fill="#1c140e"/>
-  <rect x="76" y="120" width="7" height="272" fill="#3a2418"/>
+  <rect x="200" y="176" width="248" height="232" fill="#5fb3a8"/>
+  <rect x="152" y="140" width="248" height="232" fill="#efe4cf"/>
+  <rect x="152" y="140" width="72" height="232" fill="#1c140e"/>
+  <rect x="152" y="140" width="8" height="232" fill="#3a2418"/>
+  <rect x="240" y="124" width="88" height="28" fill="#1f7a6e"/>
 
   <g fill="#efe4cf">
-    <rect x="96" y="144" width="28" height="36" rx="5"/>
-    <rect x="96" y="238" width="28" height="36" rx="5"/>
-    <rect x="96" y="332" width="28" height="36" rx="5"/>
+    <rect x="172" y="164" width="28" height="36" rx="5"/>
+    <rect x="172" y="238" width="28" height="36" rx="5"/>
+    <rect x="172" y="312" width="28" height="36" rx="5"/>
   </g>
   <g fill="#120e0b">
-    <rect x="102" y="152" width="16" height="20" rx="3"/>
-    <rect x="102" y="246" width="16" height="20" rx="3"/>
-    <rect x="102" y="340" width="16" height="20" rx="3"/>
+    <rect x="178" y="172" width="16" height="20" rx="3"/>
+    <rect x="178" y="246" width="16" height="20" rx="3"/>
+    <rect x="178" y="320" width="16" height="20" rx="3"/>
   </g>
 
-  <rect x="186" y="168" width="248" height="212" fill="#5fb3a8" fill-opacity="0.34"/>
-  <rect x="172" y="152" width="248" height="212" fill="#efe4cf"/>
-  <rect x="190" y="138" width="82" height="24" fill="#1f7a6e"/>
-
-  <path d="M248 196 L248 320 L378 258 Z" fill="#120e0b"/>
-  <rect x="248" y="336" width="72" height="4" fill="#5fb3a8"/>
+  <rect x="248" y="176" width="128" height="20" fill="#120e0b"/>
+  <rect x="248" y="212" width="104" height="14" fill="#120e0b"/>
+  <rect x="248" y="242" width="80" height="14" fill="#3a2418"/>
+  <rect x="248" y="332" width="56" height="6" fill="#5fb3a8"/>
 </svg>

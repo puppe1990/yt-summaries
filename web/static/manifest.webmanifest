@@ -1,6 +1,6 @@
 {
-  "name": "YT Resumos",
-  "short_name": "YT Resumos",
+  "name": "Resumos",
+  "short_name": "Resumos",
   "description": "Super resumos de vídeos: transcrição + comentários, numa leitura só.",
   "start_url": "/",
   "display": "standalone",

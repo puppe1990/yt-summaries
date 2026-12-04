@@ -17,12 +17,9 @@ rsvg-convert -w 512 -h 512 web/static/icons/icon-maskable.svg -o web/static/icon
 echo "ícones em web/static/icons/ (favicon.svg é o mark 32×32, não copiar o 512)"
 
 # OG card: HTML + Fraunces self-hosted via Playwright.
-# Screenshots do Playwright ficam em .playwright-cli (regra do workspace).
-shot_dir="/Users/matheuspuppe/Desktop/Projetos/.playwright-cli"
-mkdir -p "$shot_dir"
-
+# playwright-cli só grava dentro do repo; o PNG final é o asset em web/static/.
 port=8793
-python3 -m http.server "$port" --bind 127.0.0.1 --directory "$root" >/tmp/yt-resumos-og-http.log 2>&1 &
+python3 -m http.server "$port" --bind 127.0.0.1 --directory "$root" >/tmp/resumos-og-http.log 2>&1 &
 http_pid=$!
 cleanup() {
   kill "$http_pid" 2>/dev/null || true
@@ -35,13 +32,12 @@ playwright-cli close >/dev/null 2>&1 || true
 playwright-cli open "http://127.0.0.1:${port}/design/og.html"
 playwright-cli resize 1200 630
 playwright-cli run-code "async page => { await page.evaluate(() => document.fonts.ready); }"
-(
-  cd "$shot_dir"
-  playwright-cli screenshot --filename=yt-resumos-og.png
-)
-cp "$shot_dir/yt-resumos-og.png" web/static/og.png
+playwright-cli screenshot --filename=web/static/og.png
 python3 - <<'PY'
-from PIL import Image
+try:
+    from PIL import Image
+except ImportError:
+    raise SystemExit(0)
 im = Image.open("web/static/og.png").convert("RGB")
 im.quantize(colors=64, method=Image.Quantize.MEDIANCUT).save("web/static/og.png", optimize=True)
 PY

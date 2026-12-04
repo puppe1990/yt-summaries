@@ -27,6 +27,35 @@ func TestFaviconIsDarkroomMark(t *testing.T) {
 	}
 }
 
+func TestBrandMarkIsArquivoPlate(t *testing.T) {
+	root := projectRoot(t)
+	files := []string{
+		filepath.Join(root, "web", "static", "favicon.svg"),
+		filepath.Join(root, "web", "static", "icons", "icon.svg"),
+		filepath.Join(root, "web", "static", "icons", "icon-maskable.svg"),
+	}
+	for _, path := range files {
+		body, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		svg := string(body)
+		if strings.Contains(svg, "<path") {
+			t.Errorf("%s ainda desenha o play de vídeo", filepath.Base(path))
+		}
+		if !strings.Contains(svg, "#1f7a6e") {
+			t.Errorf("%s precisa da aba patina #1f7a6e", filepath.Base(path))
+		}
+	}
+	mask, err := os.ReadFile(files[2])
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(mask), "scale(0.78)") {
+		t.Error("icon-maskable.svg precisa manter o mark na safe zone 80%")
+	}
+}
+
 func TestOpenGraphImageExists(t *testing.T) {
 	assertPNGSize(t, filepath.Join(projectRoot(t), "web", "static", "og.png"), 1200, 630)
 }
@@ -86,7 +115,7 @@ func TestHome_carriesAbsoluteOpenGraphTags(t *testing.T) {
 		t.Fatalf("status = %d, want 200", code)
 	}
 	wants := []string{
-		`<meta property="og:site_name" content="YT Resumos" />`,
+		`<meta property="og:site_name" content="Resumos" />`,
 		`<meta property="og:description" content="`,
 		`<meta property="og:image" content="https://cais.example.com/static/og.png" />`,
 		`<meta property="og:image:width" content="1200" />`,
