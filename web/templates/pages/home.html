@@ -1,12 +1,12 @@
 {{ define "content" }}
 <div class="mx-auto max-w-[920px] py-4">
-  <p class="sr-meta"><span>YT Resumos</span><span>{{ .Total }} resumos no arquivo</span><span>o próximo fica sempre no topo</span></p>
+  <p class="sr-meta"><span>YT Resumos</span><span>{{ if eq .Total 1 }}1 resumo no arquivo{{ else }}{{ .Total }} resumos no arquivo{{ end }}</span><span>o próximo fica sempre no topo</span></p>
 
   <form method="get" action="/" role="search" class="mt-2 mb-1 flex flex-wrap gap-2">
-    <input type="search" name="q" value="{{ .Q }}" placeholder="buscar por título, canal ou tag…"
-      class="min-w-0 flex-1 border border-[#3a2d22] bg-transparent px-3 py-2 font-mono text-sm text-foam outline-none placeholder:text-foam/35 focus:border-copper" />
-    <button type="submit" class="border border-copper bg-copper px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink transition-colors hover:bg-foam">Buscar</button>
-    {{ if .Q }}<a href="/" class="px-3 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-foam/50 transition-colors hover:text-copper">Limpar</a>{{ end }}
+    <input type="search" name="q" value="{{ .Q }}" placeholder="Buscar"
+      class="min-w-0 flex-1 rounded-lg border border-[#3a2d22] bg-transparent px-3 py-2 font-mono text-sm text-foam outline-none placeholder:text-foam/35 focus:border-copper" />
+    <button type="submit" class="rounded-lg border border-copper bg-copper px-4 py-2 font-mono text-xs text-ink transition-colors hover:bg-foam">Buscar</button>
+    {{ if .Q }}<a href="/" class="px-3 py-2 font-mono text-xs text-foam/50 transition-colors hover:text-copper">Limpar</a>{{ end }}
   </form>
 
   {{ if .Cards }}
@@ -22,7 +22,7 @@
         {{ if .Date }}<span>{{ .Date }}</span>{{ end }}
         {{ if .Duration }}<span>{{ .Duration }}</span>{{ end }}
         {{ if .Threads }}<span>{{ .Threads }} threads analisados</span>{{ end }}
-        <span class="sr-item-go">ler o super resumo →</span>
+        <span class="sr-item-go">Ler →</span>
       </div>
       {{ if .Tags }}<div class="mt-2">{{ range .Tags }}<span class="sr-pill">{{ . }}</span>{{ end }}</div>{{ end }}
     </a>

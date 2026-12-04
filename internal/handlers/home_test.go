@@ -107,6 +107,69 @@ func TestHome_EmptyState(t *testing.T) {
 	}
 }
 
+func TestHome_PublicChromeHasNoFrameworkCredit(t *testing.T) {
+	s := setupTestStore(t)
+	_, body := getBody(t, newHome(t, s), "/")
+	if strings.Contains(body, ">Amarra<") {
+		t.Error("header não deve mostrar o crédito Amarra")
+	}
+	if strings.Contains(body, "feito com Amarra") {
+		t.Error("rodapé não deve mostrar o framework")
+	}
+}
+
+func TestHome_SearchPlaceholderIsShort(t *testing.T) {
+	s := setupTestStore(t)
+	_, body := getBody(t, newHome(t, s), "/")
+	if !strings.Contains(body, `placeholder="Buscar"`) {
+		t.Error("busca deveria usar o placeholder curto Buscar")
+	}
+	if strings.Contains(body, "buscar por título") {
+		t.Error("placeholder comprido ainda está no índice")
+	}
+}
+
+func TestHome_CardCtaIsLer(t *testing.T) {
+	s := setupTestStore(t)
+	seedResumo(t, s, "a1", "antigo", "Vídeo Antigo", "2026-10-01")
+	_, body := getBody(t, newHome(t, s), "/")
+	if !strings.Contains(body, "Ler →") {
+		t.Error("card deveria chamar o leitor com Ler")
+	}
+	if strings.Contains(body, "ler o super resumo") {
+		t.Error("CTA ainda usa super resumo")
+	}
+	if strings.Contains(body, "1 resumos no arquivo") {
+		t.Error("um item deveria dizer 1 resumo no arquivo")
+	}
+	if !strings.Contains(body, "1 resumo no arquivo") {
+		t.Error("arquivo com um item deveria usar o singular")
+	}
+}
+
+func TestHome_DoesNotLoadGoogleFonts(t *testing.T) {
+	s := setupTestStore(t)
+	_, body := getBody(t, newHome(t, s), "/")
+	if strings.Contains(body, "fonts.googleapis.com") || strings.Contains(body, "fonts.gstatic.com") {
+		t.Error("layout ainda puxa Google Fonts")
+	}
+	if !strings.Contains(body, "/static/fonts/") {
+		t.Error("layout deveria apontar as faces self-hosted")
+	}
+}
+
+func TestHome_FooterIsCopyright(t *testing.T) {
+	s := setupTestStore(t)
+	_, body := getBody(t, newHome(t, s), "/")
+	if !strings.Contains(body, "© 2026 YT Resumos") {
+		t.Error("rodapé deveria ser o copyright do produto")
+	}
+	n := strings.Count(body, `class="block font-serif text-xl leading-none tracking-tight text-foam">YT Resumos`)
+	if n != 1 {
+		t.Errorf("wordmark do header público deveria aparecer uma vez, veio %d", n)
+	}
+}
+
 func TestHome_RedirectsLegacyVParam(t *testing.T) {
 	s := setupTestStore(t)
 	seedResumo(t, s, "a1", "antigo", "Vídeo Antigo", "2026-10-01")

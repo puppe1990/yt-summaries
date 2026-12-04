@@ -56,6 +56,29 @@ func TestBrandRastersUseDarkroomPalette(t *testing.T) {
 	}
 }
 
+func TestBrand_SelfHostedFonts(t *testing.T) {
+	root := projectRoot(t)
+	css, err := os.ReadFile(filepath.Join(root, "input.css"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	body := string(css)
+	if !strings.Contains(body, "@font-face") {
+		t.Error("input.css precisa das @font-face self-hosted")
+	}
+	for _, name := range []string{
+		"fraunces-latin-wght-normal.woff2",
+		"source-serif-4-latin-wght-normal.woff2",
+		"ibm-plex-mono-latin-400-normal.woff2",
+		"ibm-plex-mono-latin-500-normal.woff2",
+	} {
+		path := filepath.Join(root, "web", "static", "fonts", name)
+		if _, err := os.Stat(path); err != nil {
+			t.Errorf("fonte ausente: %s", name)
+		}
+	}
+}
+
 func TestHome_carriesAbsoluteOpenGraphTags(t *testing.T) {
 	s := setupTestStore(t)
 	code, body := getBody(t, newHome(t, s), "/")

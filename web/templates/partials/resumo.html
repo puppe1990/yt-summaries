@@ -23,7 +23,7 @@
   {{ end }}
 
   {{ if .TLDR }}
-  <h2 class="sr-h2" id="em-30-segundos"><a href="#em-30-segundos"><span>Em 30 segundos</span>O vídeo em cinco tiros</a></h2>
+  <h2 class="sr-h2" id="em-30-segundos"><a href="#em-30-segundos"><span>Em 30 segundos</span>Cinco tiros</a></h2>
   <ul class="sr-bullets">{{ range .TLDR }}<li>{{ . }}</li>{{ end }}</ul>
   {{ end }}
 
@@ -68,7 +68,7 @@
   {{ end }}
 
   {{ if .Numeros }}
-  <h2 class="sr-h2" id="numeros"><a href="#numeros"><span>Números</span>O vídeo em cifras</a></h2>
+  <h2 class="sr-h2" id="numeros"><a href="#numeros"><span>Números</span>Em cifras</a></h2>
   <div class="sr-grid-3">
     {{ range .Numeros }}<article class="sr-card"><div class="sr-n">{{ .Valor }}</div><h3>{{ .Label }}</h3></article>{{ end }}
   </div>
