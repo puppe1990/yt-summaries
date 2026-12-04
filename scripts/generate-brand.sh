@@ -16,7 +16,7 @@ rsvg-convert -w 512 -h 512 web/static/icons/icon-maskable.svg -o web/static/icon
 
 echo "ícones em web/static/icons/ (favicon.svg é o mark 32×32, não copiar o 512)"
 
-# OG card: HTML + Fraunces via Playwright (rsvg não carrega Google Fonts).
+# OG card: HTML + Fraunces self-hosted via Playwright.
 # Screenshots do Playwright ficam em .playwright-cli (regra do workspace).
 shot_dir="/Users/matheuspuppe/Desktop/Projetos/.playwright-cli"
 mkdir -p "$shot_dir"

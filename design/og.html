@@ -3,13 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <title>YT Resumos — Open Graph</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,800;1,9..144,300&family=IBM+Plex+Mono:wght@500&display=swap"
-      rel="stylesheet"
-    />
     <style>
+      @font-face {
+        font-family: Fraunces;
+        src: url("/web/static/fonts/fraunces-latin-wght-normal.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "IBM Plex Mono";
+        src: url("/web/static/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+        font-weight: 500;
+        font-style: normal;
+      }
       * {
         margin: 0;
         padding: 0;
@@ -35,15 +41,6 @@
         z-index: 8;
         opacity: 0.09;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
-      }
-      .glow {
-        position: absolute;
-        width: 520px;
-        height: 520px;
-        right: -40px;
-        top: -80px;
-        background: radial-gradient(circle, rgba(95, 179, 168, 0.18) 0%, rgba(18, 14, 11, 0) 68%);
-        z-index: 0;
       }
       .sprocket {
         position: absolute;
@@ -81,24 +78,22 @@
         font-family: "IBM Plex Mono", ui-monospace, monospace;
         font-size: 15px;
         font-weight: 500;
-        letter-spacing: 0.28em;
-        text-transform: uppercase;
+        letter-spacing: 0.01em;
         color: #d4a574;
-        margin-bottom: 22px;
+        margin-bottom: 24px;
       }
       h1 {
-        font-weight: 800;
+        font-weight: 500;
         font-size: 92px;
-        line-height: 0.9;
-        letter-spacing: -0.045em;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
         color: #f7efdc;
-        margin-bottom: 22px;
+        margin-bottom: 24px;
       }
       .lede {
-        font-weight: 300;
-        font-style: italic;
+        font-weight: 400;
         font-size: 30px;
-        line-height: 1.22;
+        line-height: 1.28;
         color: #d4a574;
         max-width: 18ch;
         margin-bottom: 36px;
@@ -107,28 +102,26 @@
         position: relative;
         background: #efe4cf;
         color: #1c140e;
-        padding: 28px 26px 24px;
+        padding: 28px 24px 24px;
         max-width: 34rem;
-        box-shadow: 12px 16px 0 rgba(95, 179, 168, 0.22);
+        box-shadow: 8px 12px 0 #2a1a12;
       }
       .thesis::before {
         content: "O método";
         position: absolute;
         top: -12px;
-        left: 18px;
+        left: 16px;
         background: #1f7a6e;
         color: #efe4cf;
         font-family: "IBM Plex Mono", ui-monospace, monospace;
         font-size: 12px;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        padding: 4px 10px;
+        letter-spacing: 0.01em;
+        padding: 4px 8px;
       }
       .thesis p {
         font-size: 22px;
         line-height: 1.35;
-        font-weight: 800;
-        letter-spacing: -0.02em;
+        font-weight: 500;
       }
       .url {
         margin-top: 28px;
@@ -151,14 +144,13 @@
     </style>
   </head>
   <body>
-    <div class="glow" aria-hidden="true"></div>
     <div class="sprocket left" aria-hidden="true"></div>
     <div class="sprocket right" aria-hidden="true"></div>
     <main>
       <section>
         <p class="kicker">Arquivo editorial</p>
         <h1>YT Resumos</h1>
-        <p class="lede">o vídeo e a plateia, numa leitura só</p>
+        <p class="lede">o material e a plateia, numa leitura só</p>
         <div class="thesis">
           <p>transcrição + comentários → super resumo</p>
         </div>

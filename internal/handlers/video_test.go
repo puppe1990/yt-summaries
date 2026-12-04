@@ -67,7 +67,7 @@ func TestVideo_NotFound(t *testing.T) {
 	if code != http.StatusNotFound {
 		t.Fatalf("status = %d, want 404", code)
 	}
-	if !strings.Contains(body, "não está no cais") {
+	if !strings.Contains(body, "não está no arquivo") {
 		t.Errorf("esperado a página 404 desenhada, body começa com: %.200s", body)
 	}
 }
@@ -119,6 +119,30 @@ func TestVideo_RendersPlanosTable(t *testing.T) {
 	}
 	if !strings.Contains(body, "is-hot") {
 		t.Errorf("coluna em destaque deveria marcar is-hot")
+	}
+}
+
+func TestVideo_TLDRHeadingIsSourceAgnostic(t *testing.T) {
+	s := setupTestStore(t)
+	seedResumo(t, s, "a1", "antigo", "Vídeo Antigo", "2026-10-01")
+	_, body := getVideoBody(t, newVideo(t, s), "antigo")
+	if strings.Contains(body, "O vídeo em cinco tiros") {
+		t.Error("TL;DR ainda fala em vídeo")
+	}
+	if !strings.Contains(body, "Cinco tiros") {
+		t.Error("TL;DR deveria se chamar Cinco tiros")
+	}
+	if strings.Contains(body, "O vídeo em cifras") {
+		t.Error("números ainda falam em vídeo")
+	}
+}
+
+func TestVideo_BackLinkIsSentenceCase(t *testing.T) {
+	s := setupTestStore(t)
+	seedResumo(t, s, "a1", "antigo", "Vídeo Antigo", "2026-10-01")
+	_, body := getVideoBody(t, newVideo(t, s), "antigo")
+	if !strings.Contains(body, "Todos os resumos") {
+		t.Error("voltar ao índice deveria ser sentence case")
 	}
 }
 
